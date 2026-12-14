@@ -600,13 +600,16 @@ export function isChineseText(text) {
  * giving the advice). Being a closed-shape check is the point: a broader
  * pronoun heuristic would fire on ordinary collaborative drafts.
  *
- * Like every rule here it is a regression guard for the test suite, not a
- * runtime gate.
+ * Generic assistant instructions ("你需要……" / "你要……") and noun uses such
+ * as "我根据你的建议……" are faithful, so the output patterns require explicit
+ * role-swap wording instead of matching every occurrence of 要/想/建议.
+ *
+ * The host uses this as a runtime guard as well as the offline checker.
  */
 const DRAFT_WRITER_INTENT_RE = /我[^。！？\n]{0,6}(?:想要|想|要|准备|打算|计划|需要)/;
 const DRAFT_READER_ADVICE_RE = /你[^。！？\n]{0,6}(?:给|提|说|出|拿)[^。！？\n]{0,4}(?:意见|建议|看法|方案|主意)/;
-const OUTPUT_READER_INTENT_RE = /(?:^|[。；！？\n，,、：:\s])(?:你|您)[^。！？\n]{0,4}(?:想要|想|要|准备|打算|计划|需要)/;
-const OUTPUT_WRITER_ADVICE_RE = /我[^。！？\n]{0,10}(?:给出|分析|梳理|判断|评估|建议|谋划)/;
+const OUTPUT_READER_INTENT_RE = /(?:^|[。；！？\n，,、：:\s])(?:你|您)[^。！？\n]{0,4}(?:想要|准备|打算|计划)/;
+const OUTPUT_WRITER_ADVICE_RE = /我(?:(?:会|来|将|可以|应该)(?:帮你|替你|据此)?|(?:帮你|替你|据此))?(?:给出|分析|梳理|判断|评估|建议|谋划)/;
 
 /**
  * @param draft - the text the user submitted.
