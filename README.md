@@ -161,7 +161,7 @@ dsh plugin --profile <profile> remove @jianyiagi/dsh-prompt-enhancer
 
 ## 变更记录
 
-见 **[CHANGELOG.md](dsh-prompt-enhancer/CHANGELOG.md)**。当前版本 **1.1.2**。
+见 **[CHANGELOG.md](dsh-prompt-enhancer/CHANGELOG.md)**。当前版本 **1.1.4**。
 
 ---
 

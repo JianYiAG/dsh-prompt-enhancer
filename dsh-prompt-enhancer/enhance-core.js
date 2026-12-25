@@ -434,9 +434,10 @@ export function resolvePinnedRoute(config) {
 }
 
 /**
- * Resolve the model route for the enhancement call, mirroring the Session
- * Controller's `selectionFor(agent).current` chain: the pending projection
- * selection, then the logged request header, then the host default model.
+ * Resolve the model route for the enhancement call: the Agent's live model
+ * selection, the legacy pending projection, the logged request header, then
+ * the host default model. DSH 0.4 exposes the first link through
+ * `agent.model.current()` and no longer exposes `sessionProjections.stateOf`.
  *
  * Both optional services are read through `ctx.get` (or a plain property, for
  * test stubs) rather than declared in `inject`: they are fallbacks, and
@@ -450,6 +451,10 @@ export function resolvePinnedRoute(config) {
  */
 export function resolveRoute(ctx, agent) {
   const service = (name) => (typeof ctx?.get === 'function' ? ctx.get(name) : ctx?.[name]);
+  const current = agent?.model?.current?.();
+  if (current?.provider !== undefined && current?.model !== undefined) {
+    return { provider: current.provider, model: current.model };
+  }
   const state = service('sessionProjections')?.stateOf?.(agent.session, 'modelSelection');
   const pending = state?.pending ?? undefined;
   if (pending?.provider !== undefined && pending?.model !== undefined) {
